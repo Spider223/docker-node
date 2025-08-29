@@ -1,0 +1,20 @@
+services:
+  node-app:
+    build:
+      context: .
+      args:
+        NODE_ENV: development
+    volumes:
+      - ./:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - MONGO_USER=madhan
+      - MONGO_PASSWORD=madhan
+      - SESSION_SECRET=secret
+    command: npm run dev
+
+  mongo:
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=madhan
+      - MONGO_INITDB_ROOT_PASSWORD=madhan
